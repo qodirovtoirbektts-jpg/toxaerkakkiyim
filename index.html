@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Toxa Erkak Kiyim — Erkaklar Modasi va Uslub Ensiklopediyasi (10 Bob)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#d4af37;
+  --gold-light:#f7e7b4;
+  --gold-glow:rgba(212,175,55,0.35);
+  --dark:#0a0a0d;
+  --surface:rgba(18,18,24,0.88);
+  --text:#f5f5f7;
+  --muted:#a1a1aa;
+}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--dark);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+canvas#goldCanvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.site-wrap{position:relative;z-index:1;}
+
+header{
+  padding:1.2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(10,10,13,0.92);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(212,175,55,0.25);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.brand{
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#fff;
+}
+.brand span{color:var(--gold);}
+nav{display:flex;gap:1.8rem;align-items:center;}
+nav a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;}
+nav a:hover{color:var(--gold);}
+.lang-cluster{display:flex;border:1px solid rgba(212,175,55,0.3);border-radius:4px;}
+.l-btn{background:transparent;border:none;color:var(--muted);padding:4px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;}
+.l-btn.active{background:var(--gold);color:#000;}
+
+.hero{
+  min-height:75vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:3.5rem 1.5rem 2rem;
+}
+.gold-badge{
+  font-size:0.8rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:5px 18px;
+  border-radius:30px;
+  background:rgba(212,175,55,0.08);
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.5rem, 6vw, 4.8rem);
+  font-weight:800;
+  line-height:1.15;
+  margin-bottom:1.2rem;
+  background:linear-gradient(135deg,#ffffff 0%,var(--gold-light) 50%,var(--gold) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.rotating-quote{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1.4rem;
+  color:var(--gold);
+  min-height:2.6rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:2rem;
+}
+
+/* 10 Bob Mundarijasi */
+.toc-bar{
+  max-width:1250px;
+  margin:0 auto 3.5rem;
+  padding:1.5rem 2rem;
+  background:var(--surface);
+  border:1px solid rgba(212,175,55,0.25);
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+.toc-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  color:var(--gold);
+  margin-bottom:1.2rem;
+}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+.toc-item{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:8px 12px;
+  border-radius:8px;
+  color:var(--text);
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:600;
+  transition:all 0.25s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.toc-item:hover{
+  background:rgba(212,175,55,0.12);
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:translateX(4px);
+}
+.toc-item span{color:var(--gold);font-family:'Playfair Display',serif;font-size:0.85rem;}
+
+/* 10 Bob Ro'yxati */
+.chapters-wrapper{
+  max-width:1250px;
+  margin:0 auto 6rem;
+  padding:0 2rem;
+}
+.chapter-card{
+  background:var(--surface);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:20px;
+  padding:3rem 2.5rem;
+  margin-bottom:3.5rem;
+  box-shadow:0 20px 50px rgba(0,0,0,0.6);
+  position:relative;
+  overflow:hidden;
+}
+.chapter-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:6px;height:100%;
+  background:linear-gradient(to bottom, var(--gold), #7a6018);
+}
+.chap-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.chap-badge{
+  font-family:'Playfair Display',serif;
+  font-size:0.9rem;
+  color:var(--gold);
+  background:rgba(212,175,55,0.12);
+  border:1px solid var(--gold);
+  padding:4px 14px;
+  border-radius:20px;
+}
+.chap-title{
+  font-family:'Playfair Display',serif;
+  font-size:2.1rem;
+  color:#fff;
+  margin-bottom:0.8rem;
+}
+.chap-desc{
+  font-size:1.05rem;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+.chap-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2.5rem;
+  align-items:center;
+  margin-bottom:2.5rem;
+}
+.chap-img{
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  border-radius:14px;
+  border:1px solid rgba(212,175,55,0.2);
+}
+.chap-body h4{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  color:var(--gold-light);
+  margin-bottom:0.8rem;
+}
+.chap-body p{
+  color:#d4d4d8;
+  font-size:0.95rem;
+  line-height:1.8;
+  margin-bottom:1.2rem;
+}
+.rules-list{
+  list-style:none;
+}
+.rules-list li{
+  position:relative;
+  padding-left:1.5rem;
+  margin-bottom:0.6rem;
+  color:#f4f4f5;
+  font-size:0.92rem;
+}
+.rules-list li::before{
+  content:'◆';
+  position:absolute;
+  left:0;
+  color:var(--gold);
+  font-size:0.8rem;
+  top:2px;
+}
+.chap-action-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:1.5rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.btn-gold{
+  background:var(--gold);
+  color:#000;
+  border:none;
+  padding:8px 22px;
+  border-radius:6px;
+  font-weight:700;
+  font-size:0.85rem;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.btn-gold:hover{
+  background:#f0cd60;
+  box-shadow:0 0 15px var(--gold-glow);
+}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:30px;right:30px;
+  background:#141418;
+  border:1px solid var(--gold);
+  box-shadow:0 0 25px rgba(212,175,55,0.3);
+  color:#fff;
+  padding:1rem 1.8rem;
+  border-radius:10px;
+  z-index:9999;
+  font-weight:600;
+  opacity:0;
+  transform:translateY(20px);
+  pointer-events:none;
+  transition:all 0.3s ease;
+}
+#toast.show{opacity:1;transform:translateY(0);}
+
+footer{
+  text-align:center;
+  padding:3.5rem 2rem;
+  border-top:1px solid rgba(212,175,55,0.2);
+  color:var(--muted);
+  font-size:0.85rem;
+  background:#060608;
+}
+@media(max-width:850px){
+  header{padding:1rem;}
+  nav{display:none;}
+  .chap-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<canvas id="goldCanvas"></canvas>
+
+<div class="site-wrap">
+  <header>
+    <div class="brand">
+      TOXA <span>EXCLUSIVE • 10 BOB</span>
+    </div>
+    <nav>
+      <a href="#toc">Mundarija</a>
+      <a href="#c1">1. Kostyumlar</a>
+      <a href="#c4">4. Poyabzal</a>
+      <a href="#c7">7. Matolar</a>
+      <a href="#c10">10. Parvarish</a>
+    </nav>
+    <div class="lang-cluster">
+      <button class="l-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="l-btn" onclick="setLang('ru')">RU</button>
+      <button class="l-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="gold-badge">
+      ✦ 10 TA TO'LIQ USLUB VA MODA BOBИ ✦
+    </div>
+    <h1>Erkaklar Garderobi va Uslub Ensiklopediyasi</h1>
+    <div class="rotating-quote">
+      <span id="quoteTarget">Mukammal bichim va shohona did — haqiqiy erkak ko'zgusi...</span>
+    </div>
+  </section>
+
+  <!-- 10 Bob Mundarijasi -->
+  <div class="toc-bar" id="toc">
+    <div class="toc-title">📜 Ensiklopediya Mundarijasi (10 ta Kengaytirilgan Mavzu):</div>
+    <div class="toc-grid">
+      <a href="#c1" class="toc-item"><span>01</span> Klassik Kostyum Bichimlari</a>
+      <a href="#c2" class="toc-item"><span>02</span> Ko'ylaklar (Shirts & Collars)</a>
+      <a href="#c3" class="toc-item"><span>03</span> Galstuk va Ro'molchalar</a>
+      <a href="#c4" class="toc-item"><span>04</span> Klassik Poyabzallar Turlari</a>
+      <a href="#c5" class="toc-item"><span>05</span> Qishki Kashmir Paltolar</a>
+      <a href="#c6" class="toc-item"><span>06</span> Smart Casual & Blazers</a>
+      <a href="#c7" class="toc-item"><span>07</span> Tabiiy Matolar Ensiklopediyasi</a>
+      <a href="#c8" class="toc-item"><span>08</span> Soatlar va Aksessuarlar</a>
+      <a href="#c9" class="toc-item"><span>09</span> Tana Tuzilishi va Siluet</a>
+      <a href="#c10" class="toc-item"><span>10</span> Kiyimlarni Saqlash Madaniyati</a>
+    </div>
+  </div>
+
+  <!-- 10 TA TO'LIQ BOB -->
+  <main class="chapters-wrapper">
+
+    <!-- 1 -->
+    <article class="chapter-card" id="c1">
+      <div class="chap-header">
+        <span class="chap-badge">1-BOB • KOSTYUM ANATOMIYASI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 12 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Klassik Kostyumlar: Neapolitan, British va American Maktablari</h2>
+      <p class="chap-desc">Haqiqiy kostyum erkakning qaddi-qomatini mukammallashtiruvchi muhandislik namunasidir. Kostyumning asosi — mato ostidagi ot yolidan qilingan suzuvchi kanva (Full Canvas) qatlamidir.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Bespoke Suit"/>
+        <div class="chap-body">
+          <h4>Dunyo Tikuvchilik Maktablarining Farqi:</h4>
+          <p>Italiyaning Neapolitan uslubi yelka qoplamalarisiz (Spalla Camicia) yengil va yumshoq tushadi. Angliyaning Savile Row uslubi esa harbiy qat'iyat, qalin yelka va aniq bel siluetiga urg'u beradi.</p>
+          <ul class="rules-list">
+            <li><strong>Single vs Double-Breasted:</strong> Bir bortli (2 tugma) kundalik va universal, ikki bortli (6x2) esa tantanali va salobatli.</li>
+            <li><strong>Lapellar (Yoqa qaytarmasi):</strong> Notch (Universal tirqishli), Peak (O'tkir qirrali - shohona) va Shawl (Smokin uchun yaxlit).</li>
+            <li><strong>Shim Uzunligi:</strong> No Break (To'piqda tugovchi zamonaviy) yoki Half Break (Poyabzal ustida 1 ta burma hosil qiluvchi klassik).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Kostyum yengidan ko'ylak mangeti 1-1.5 sm ko'rinib turishi shart.</span>
+        <button class="btn-gold" onclick="showToast('1-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="chapter-card" id="c2">
+      <div class="chap-header">
+        <span class="chap-badge">2-BOB • KO'YLAKLAR</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 10 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Erkaklar Ko'ylagi: Yoqalar, Mangetlar va Paxta Turlari</h2>
+      <p class="chap-desc">Ko'ylak — teriga bevosita tegib turuvchi ikkinchi qavatdir. Yuqori sifatli ko'ylak 100% ikki ipli uzun tolali misr paxtasidan (Egyptian Giza yoki Sea Island) tikiladi.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80" alt="Dress Shirts"/>
+        <div class="chap-body">
+          <h4>Yoqa Turlari va Yuz Shakli:</h4>
+          <p>Keng yuzga ega erkaklar uchun ingichka Classic Point yoqa, tor yuzli erkaklar uchun esa keng Spread yoki Cutaway yoqa tavsiya etiladi.</p>
+          <ul class="rules-list">
+            <li><strong>French Cuffs (Fransuzcha manget):</strong> Zaponka taqiladigan ikki qavatli qaytarma, rasmiy marosimlar uchun.</li>
+            <li><strong>Barrel Cuffs:</strong> 1 yoki 2 tugmali kundalik biznes mangetlari.</li>
+            <li><strong>Mato To'qilishi:</strong> Poplin (Silliq va rasmiy), Twill (Diagonal teksturali), Oxford (Qalinroq, casual uslub).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Ko'ylak yoqasi va bo'yin o'rtasiga bitta barmoq bemalol sig'ishi lozim.</span>
+        <button class="btn-gold" onclick="showToast('2-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="chapter-card" id="c3">
+      <div class="chap-header">
+        <span class="chap-badge">3-BOB • GALSTUK VA RO'MOLCHA</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Galstuk Tugunlari, Ranglar Uyg'unligi va Cho'ntak Ro'molchasi</h2>
+      <p class="chap-desc">Galstuk va cho'ntak ro'molchasi (Pochette) erkak kiyimiga individual ruh bag'ishlaydi. Asosiy xato — galstuk va ro'molchaning bir xil matodan bo'lishidir; ular bir-birini takrorlamasdan to'ldirishi kerak.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=800&q=80" alt="Silk Ties"/>
+        <div class="chap-body">
+          <h4>Asosiy Galstuk Tugunlari:</h4>
+          <p>Galstuk kengligi kostyum lapeli kengligiga mos (odatda 7.5 - 8.5 sm) bo'lishi shart. Galstuk uchi kamar to'qasining o'rtasiga aniq yetib turishi lozim.</p>
+          <ul class="rules-list">
+            <li><strong>Four-in-Hand:</strong> Asimmetrik, nafis va eng zamonaviy universal tugun.</li>
+            <li><strong>Half-Windsor:</strong> Simmetrik, uchburchak shakldagi o'rta kenglikdagi rasmiy tugun.</li>
+            <li><strong>Dimple (Chuqurcha):</strong> Tugun tagidagi kichik buklanish nafis mahorat belgisidir.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Oq zig'ir ro'molcha (Presidential fold) har qanday kostyum bilan benuqson ko'rinadi.</span>
+        <button class="btn-gold" onclick="showToast('3-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="chapter-card" id="c4">
+      <div class="chap-header">
+        <span class="chap-badge">4-BOB • POYABZALLAR</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 13 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Klassik Poyabzallar Ierarxiyasi: Oksforddan Loafergacha</h2>
+      <p class="chap-desc">Poyabzal — erkakning butun qiyofasining poydevoridir. Yuqori sifatli poyabzal Goodyear Welted tikuv usulida tayyorlanadi, bu esa taglikni yillar davomida qayta almashtirish imkonini beradi.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1533055640609-24b498dfd74c?auto=format&fit=crop&w=800&q=80" alt="Leather Oxfords"/>
+        <div class="chap-body">
+          <h4>Poyabzal Modellarining Rasmiylik Darajasi:</h4>
+          <p>Yopiq bog'ichli (Closed lacing) Oksford eng rasmiy hisoblanadi. Ochiq bog'ichli Derbi esa oyoq ko'tarilish qismida kengroq bo'lib, kundalik biznes uchun qulaydir.</p>
+          <ul class="rules-list">
+            <li><strong>Oxford Cap-Toe:</strong> Qora rangda — eng oliy toifadagi diplomatik va biznes poyabzali.</li>
+            <li><strong>Monkstrap:</strong> Bog'ichsiz, 1 yoki 2 ta mis qisqichli nafis italyan uslubi.</li>
+            <li><strong>Loafers (Penny, Tassel):</strong> Yozgi va bahorgi yengil, bog'ichsiz qulaylik.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Charm kamar rangi har doim poyabzal charm rangi bilan 100% mos bo'lishi shart.</span>
+        <button class="btn-gold" onclick="showToast('4-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="chapter-card" id="c5">
+      <div class="chap-header">
+        <span class="chap-badge">5-BOB • USTKI KIYIM</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Qishki va Mavsumiy Ustki Kiyimlar: Palto, Trench va Peacoat</h2>
+      <p class="chap-desc">Klassik palto kostyum ustidan erkin kiyiladigan, tizzadan biroz yuqorida yoki pastda turuvchi, shamoldan himoyalovchi eng nufuzli erkaklar kiyimidir.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80" alt="Cashmere Coat"/>
+        <div class="chap-body">
+          <h4>Kashmir va Tuyajun Matolar:</h4>
+          <p>Kashmir oddiy qo'y juniga qaraganda 8 barobar issiqroq va ancha yengildir. Camelhair (Tuyajun) esa tabiiy och qum rangida klassik boylik ramzi hisoblanadi.</p>
+          <ul class="rules-list">
+            <li><strong>Chesterfield:</strong> Velvet (baxmal) yoqali eng oliy darajadagi ingliz klassik paltosi.</li>
+            <li><strong>Trench Coat:</strong> Tomas Burberry tomonidan ixtiro qilingan gabardin matoli yomg'irpo'sh.</li>
+            <li><strong>Peacoat:</strong> Dengiz floti ofitserlarining qisqa, qalin junli ikki bortli kurtka-paltosi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Palto yelkalari ostidagi kostyum yelkasini qisib qo'ymasligi uchun 1 o'lcham kattaroq tanlanadi.</span>
+        <button class="btn-gold" onclick="showToast('5-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="chapter-card" id="c6">
+      <div class="chap-header">
+        <span class="chap-badge">6-BOB • SMART CASUAL</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 12 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Smart Casual: Blazer, Chinos va Polo Uyg'unligi</h2>
+      <p class="chap-desc">Qat'iy rasmiy kiyim kodi yumshagan bugungi kunda Smart Casual uslubi erkakka ham erkinlik, ham professional salobat bag'ishlaydi.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Smart Casual Blazer"/>
+        <div class="chap-body">
+          <h4>Kombinatsiyalash Qoidalari:</h4>
+          <p>Bitta to'plamda kostyum emas, ajratilgan jaket (Odd Jacket) va boshqa rangdagi shimlar (Chinos, jun shimlari) qo'llanadi.</p>
+          <ul class="rules-list">
+            <li><strong>To'q ko'k Blazer:</strong> Kulrang jun shimlar va oq ko'ylak bilan istalgan uchrashuv uchun ideal.</li>
+            <li><strong>Trikotaj Polo va Turtleneck:</strong> Qishda jaket ostidan nozik merinos vodolazka kiyish juda intellektual ko'rinadi.</li>
+            <li><strong>Oq Krossovkalar:</strong> Minimalistik, charmdan, hech qanday logotiplarsiz tekis krossovkalar Smart Casualga ruxsat etiladi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Bitta kiyim to'plamida 3 tadan ortiq asosiy rang ishlatilmasligi kerak.</span>
+        <button class="btn-gold" onclick="showToast('6-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="chapter-card" id="c7">
+      <div class="chap-header">
+        <span class="chap-badge">7-BOB • MATOLAR</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 14 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Matolar Ensiklopediyasi: Super 110s dan Super 200s gacha</h2>
+      <p class="chap-desc">Mato sifati jun tolasining mikronlardagi qalinligiga bog'liq. 'Super' raqami qanchalik katta bo'lsa, tola shunchalik nozik, nafis va qimmatbaho bo'ladi.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1584184924103-e310d9dc82fc?auto=format&fit=crop&w=800&q=80" alt="Fine Wool Fabrics"/>
+        <div class="chap-body">
+          <h4>Kundalik va Tantanali Matolar:</h4>
+          <p>Super 110s - 130s kundalik ofis uchun eng chidamli va g'ijimlanmaydigan matolardir. Super 150s - 200s esa faqat nufuzli tadbirlar uchun ipakdek mayin hashamatdir.</p>
+          <ul class="rules-list">
+            <li><strong>Loro Piana va Scabal:</strong> Dunyoning eng qimmatbaho tabiiy jun ishlab chiqaruvchi brendlari.</li>
+            <li><strong>Flanel (Flannel):</strong> Mayin tukli qishki jun mato, o'ziga xos retro issiqlik bag'ishlaydi.</li>
+            <li><strong>Zig'ir (Linen):</strong> Yozgi jaziramada tanani salqin tutuvchi, tabiatan chiroyli g'ijimlanuvchi nafas oluvchi tola.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: 100% sintetik (poliester) kostyumlardan qoching — ular terlatadi va arzon jilo beradi.</span>
+        <button class="btn-gold" onclick="showToast('7-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="chapter-card" id="c8">
+      <div class="chap-header">
+        <span class="chap-badge">8-BOB • AKSESSUARLAR</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 10 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Erkaklar Aksessuarlari: Mexanik Soatlar, Zaponkalar va Charm</h2>
+      <p class="chap-desc">Aksessuarlar kamtarona, ammo juda yuqori sifatli bo'lishi kerak. Ular erkakning maqomi va detallarga e'tiborini namoyish qiladi.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" alt="Luxury Wristwatch"/>
+        <div class="chap-body">
+          <h4>Metall va Charm Uygunligi:</h4>
+          <p>Barcha metall detallar — soat korpusi, kamar to'qasi va zaponkalar — bir xil tusda (oltin yoki kumush) bo'lishi shart.</p>
+          <ul class="rules-list">
+            <li><strong>Dress Watch:</strong> Oq yoki qora siferblatli, yupqa korpusli, charm tasmali klassik soat.</li>
+            <li><strong>Zaponkalar (Cufflinks):</strong> Qimmatbaho toshlarsiz, sof kumush yoki emal bilan bezatilgan nafis shakllar.</li>
+            <li><strong>Portfel va Sumka:</strong> Qattiq karkasli, toza teridan qilingan hujjatlar portfeli.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Kostyum bilan sport aqlli soatlari (smartwatch) taqish klassik etiketga ziddir.</span>
+        <button class="btn-gold" onclick="showToast('8-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="chapter-card" id="c9">
+      <div class="chap-header">
+        <span class="chap-badge">9-BOB • TANA TUZILISHI</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 12 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Tana Tuzilishi Bo'yicha Siluet Tanlash va Kamchiliklarni Yopish</h2>
+      <p class="chap-desc">Kiyim tanlashda eng asosiysi — tana proporstiyalarini vizual muvozanatga keltirishdir. Qomatdagi har qanday xususiyatni to'g'ri bichim bilan afzallikka aylantirish mumkin.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" alt="Tailored Fit"/>
+        <div class="chap-body">
+          <h4>Qomat Turlari Uchun Tavsiyalar:</h4>
+          <p>Past bo'yli erkaklar uchun vertikal chiziqli (Pinstripe) matolar va qisqaroq jaketlar bo'yni vizual uzaytiradi. To'laroq erkaklar uchun esa ikki bortli emas, bitta bortli chuqur V-o'yiqli jaketlar tavsiya etiladi.</p>
+          <ul class="rules-list">
+            <li><strong>Keng Yelka va Ingichka Bel (Drop 7-8):</strong> Atletik qomat uchun Custom Slim-Fit bichimi.</li>
+            <li><strong>Qorin Qismi Bor Erkaklar:</strong> Pastki tugmasi qadalmaydigan, yon tomonida ventelyatsiya yorig'i (Double vents) bor jaketlar.</li>
+            <li><strong>Shim Balandligi (Rise):</strong> Baland bel (High Rise) oyoqlarni uzunroq va qomatni tikroq ko'rsatadi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Tayyor olingan har qanday kostyumni shaxsiy tikuvchi (portnoy)da tana bo'yicha to'g'rilang.</span>
+        <button class="btn-gold" onclick="showToast('9-Bob o\'zlashtirildi!')">Bobni yakunlash ✓</button>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="chapter-card" id="c10">
+      <div class="chap-header">
+        <span class="chap-badge">10-BOB • PARVARISH</span>
+        <span style="color:var(--muted);font-size:0.85rem;">O'qish vaqti: 11 daqiqa</span>
+      </div>
+      <h2 class="chap-title">Kiyimlarni Saqlash Madaniyati: Ilgichlar, Dazmol va Tozalash</h2>
+      <p class="chap-desc">Sifatli jun kostyum to'g'ri parvarish qilinsa, 15-20 yil davomida yangidek xizmat qiladi. Asosiy dushman — tez-tez qilinadigan kimyoviy tozalash (ximchistka) va ingichka sim ilgichlardir.</p>
+      
+      <div class="chap-grid">
+        <img class="chap-img" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80" alt="Wardrobe Care"/>
+        <div class="chap-body">
+          <h4>Uzoq Umr Ko'rish Qoidalari:</h4>
+          <p>Jun tabiiy tola bo'lib, o'z-o'zini tiklash xususiyatiga ega. Kostyumni ketma-ket ikki kun kiymaslik va kiyilgach 24 soat dam berish kerak.</p>
+          <ul class="rules-list">
+            <li><strong>Kedr Ilgichlari (Cedar Hangers):</strong> Keng yelkali yog'och ilgichlar yelka shaklini saqlaydi va kuya tushishidan asraydi.</li>
+            <li><strong>Bug'li Dazmollash (Steamer):</strong> Issiq temir dazmol jun tolasini kuydiradi va yaltiratadi; faqat bug' bilan tekislash lozim.</li>
+            <li><strong>Ot Yoli Cho'tkasi:</strong> Har safar kiyilgach, chang va kirlarni cho'tka bilan tozalash mato tolasini yangilaydi.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chap-action-bar">
+        <span style="color:var(--gold);font-weight:600;">Oltin qoida: Poyabzal ichiga sadr yog'ochidan qilingan qoliplar (Shoe Trees) qo'yish burmalarni tekislaydi.</span>
+        <button class="btn-gold" onclick="showToast('Tabriklaymiz! Erkaklar modasi bo\'yicha barcha 10 bobni tamomladingiz!')">Barcha 10 Bobni Yakunlash 🎓</button>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Toxa Exclusive. Erkaklar modasi va klassik uslub bo'yicha to'liq 10 boblik amaliy qo'llanma.</p>
+  </footer>
+</div>
+
+<div id="toast">🔔 <span id="toastMsg">Xabar</span></div>
+
+<script>
+// Gold particles canvas
+const canvas = document.getElementById('goldCanvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize', resize);
+
+const goldParts = [];
+for(let i=0; i<50; i++){
+  goldParts.push({
+    x: Math.random()*w, y: Math.random()*h,
+    r: Math.random()*2 + 0.8, speed: Math.random()*0.6 + 0.2,
+    alpha: Math.random()*0.5 + 0.2
+  });
+}
+function animateGold(){
+  ctx.clearRect(0,0,w,h);
+  for(let p of goldParts){
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = '#d4af37';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    p.y -= p.speed;
+    if(p.y < 0){ p.y = h + 10; p.x = Math.random()*w; }
+  }
+  requestAnimationFrame(animateGold);
+}
+animateGold();
+
+// Toast
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Multilingual switch
+function setLang(lang){
+  document.querySelectorAll('.l-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang));
+  showToast(lang.toUpperCase() + " tili tanlandi!");
+}
+</script>
+</body>
+</html>
